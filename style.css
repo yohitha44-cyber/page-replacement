@@ -1,0 +1,87 @@
+:root {
+  --bg: #03050b;
+  --panel: #080d1a;
+  --line: #12306b;
+  --neon: #00d0ff;
+  --neon-deep: #1f6bff;
+  --text: #d6e6ff;
+  --muted: #6f8bb5;
+  --bad: #ff4d8d;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(1200px 600px at 20% -10%, #0a1a3d 0%, var(--bg) 60%) fixed;
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  line-height: 1.5;
+}
+.top { padding: 32px 24px 8px; max-width: 1100px; margin: 0 auto; }
+h1 {
+  margin: 0 0 6px; font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 700;
+  color: var(--neon);
+  text-shadow: 0 0 6px var(--neon), 0 0 22px rgba(0, 208, 255, .55);
+}
+h2 { margin: 0 0 14px; font-size: 1.1rem; color: var(--neon); }
+.top p { margin: 0; color: var(--muted); }
+main { max-width: 1100px; margin: 0 auto; padding: 16px 24px 48px; display: grid; gap: 18px; }
+.panel {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px;
+  box-shadow: 0 0 0 1px rgba(0, 208, 255, .05), 0 0 28px rgba(31, 107, 255, .12);
+}
+label { display: block; margin-bottom: 6px; color: var(--muted); font-size: .85rem; }
+input, select {
+  width: 100%; padding: 10px 12px; background: #050912; color: var(--text);
+  border: 1px solid var(--line); border-radius: 6px; font: inherit;
+}
+input:focus, select:focus, button:focus-visible {
+  outline: none; border-color: var(--neon); box-shadow: 0 0 0 2px rgba(0, 208, 255, .35), 0 0 14px rgba(0, 208, 255, .35);
+}
+.row { display: grid; grid-template-columns: 1fr 2fr; gap: 14px; margin-top: 14px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+button {
+  padding: 10px 16px; background: transparent; color: var(--neon);
+  border: 1px solid var(--neon); border-radius: 6px; font: inherit; cursor: pointer;
+  transition: background .15s, box-shadow .15s;
+}
+button:hover { background: rgba(0, 208, 255, .1); box-shadow: 0 0 14px rgba(0, 208, 255, .45); }
+button.primary { background: var(--neon); color: #00131a; font-weight: 600; }
+button.primary:hover { background: #4fe0ff; }
+.error { min-height: 1.2em; margin: 12px 0 0; color: var(--bad); font-size: .9rem; }
+
+.stats { display: flex; flex-wrap: wrap; gap: 28px; margin-bottom: 16px; }
+.stat b { display: block; font-size: 1.7rem; color: var(--neon); text-shadow: 0 0 12px rgba(0, 208, 255, .5); }
+.stat span { color: var(--muted); font-size: .85rem; }
+
+.table-wrap { overflow-x: auto; padding-bottom: 6px; }
+table { border-collapse: separate; border-spacing: 4px; margin: 0 auto 0 0; }
+th, td { min-width: 40px; height: 40px; text-align: center; border-radius: 6px; }
+th.rowhead { min-width: 64px; color: var(--muted); font-weight: 400; font-size: .85rem; text-align: left; }
+th.req { color: var(--text); background: #0b1630; border: 1px solid var(--line); }
+td { background: #050912; border: 1px solid #0e1c3d; font-variant-numeric: tabular-nums; }
+td.changed { border-color: var(--neon); color: #fff; background: rgba(0, 208, 255, .16); box-shadow: 0 0 10px rgba(0, 208, 255, .45); }
+td.status { font-size: .8rem; font-weight: 600; }
+td.status.fault { color: var(--bad); border-color: #5a1b38; }
+td.status.hit { color: var(--neon); border-color: var(--line); }
+.legend { display: flex; gap: 18px; margin-top: 14px; color: var(--muted); font-size: .85rem; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.sw.fault { background: var(--bad); }
+.sw.hit { background: var(--neon); }
+
+.bar { display: grid; grid-template-columns: 110px 1fr 70px; gap: 12px; align-items: center; margin-bottom: 10px; }
+.bar .name { color: var(--muted); font-size: .9rem; }
+.bar .track { height: 16px; background: #050912; border: 1px solid #0e1c3d; border-radius: 8px; overflow: hidden; }
+.bar .fill {
+  height: 100%; background: linear-gradient(90deg, var(--neon-deep), var(--neon));
+  box-shadow: 0 0 12px var(--neon); transition: width .4s ease;
+}
+.bar.selected .name { color: var(--neon); }
+.bar .val { text-align: right; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 560px) {
+  .row { grid-template-columns: 1fr; }
+  .bar { grid-template-columns: 80px 1fr 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar .fill, button { transition: none; }
+}

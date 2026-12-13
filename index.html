@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page Replacement Simulator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Page Replacement Simulator</h1>
+  <p>FIFO, LRU, Optimal, Clock and LFU. Step through each request and compare fault counts.</p>
+</header>
+
+<main>
+  <section class="panel controls" aria-label="Inputs">
+    <label for="refs">Reference string</label>
+    <input id="refs" type="text" value="7 0 1 2 0 3 0 4 2 3" spellcheck="false">
+
+    <div class="row">
+      <div>
+        <label for="frames">Frames</label>
+        <input id="frames" type="number" min="1" max="10" value="3">
+      </div>
+      <div>
+        <label for="algo">Algorithm</label>
+        <select id="algo">
+          <option value="FIFO">FIFO</option>
+          <option value="LRU">LRU</option>
+          <option value="OPT">Optimal</option>
+          <option value="CLOCK">Clock (second chance)</option>
+          <option value="LFU">LFU</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button id="run" class="primary">Run</button>
+      <button id="animate">Animate</button>
+      <button id="random">Random string</button>
+      <button id="belady">Belady's anomaly</button>
+    </div>
+    <p id="error" class="error" role="alert"></p>
+  </section>
+
+  <section class="panel" aria-label="Simulation">
+    <div class="stats" id="stats"></div>
+    <div class="table-wrap"><table id="table"></table></div>
+    <div class="legend">
+      <span><i class="sw fault"></i> Page fault</span>
+      <span><i class="sw hit"></i> Hit</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Comparison">
+    <h2>All algorithms on this input</h2>
+    <div id="chart"></div>
+  </section>
+
+  <section class="panel" id="beladyPanel" hidden aria-label="Belady's anomaly">
+    <h2>Belady's anomaly</h2>
+    <p id="beladyText"></p>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
